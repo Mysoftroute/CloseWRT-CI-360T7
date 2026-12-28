@@ -1,13 +1,29 @@
-#科学插件调整
-CONFIG_PACKAGE_luci-app-homeproxy=y
+#已移除插件：luci-app-gecoosac、luci-app-homeproxy、luci-app-natmapt、luci-app-samba4、luci-app-vantage、luci-app-wolultra、luci-theme-vantage、luci-app-diskmanager
 #增加插件
 CONFIG_PACKAGE_luci-app-autoreboot=y
-CONFIG_PACKAGE_luci-app-gecoosac=y
-CONFIG_PACKAGE_luci-app-diskmanager=y
-CONFIG_PACKAGE_luci-app-natmapt=y
-CONFIG_PACKAGE_luci-app-samba4=y
 CONFIG_PACKAGE_luci-app-upnp=y
-CONFIG_PACKAGE_luci-app-wolultra=y
+#MaoFan 主题与三件套
+CONFIG_PACKAGE_luci-theme-maofan=y
+CONFIG_PACKAGE_luci-app-maofan=y
+CONFIG_PACKAGE_maofan-data=y
+CONFIG_PACKAGE_maofan-stun=y
+#nlbwmon 与全部缺失依赖
+CONFIG_PACKAGE_nlbwmon=y
+CONFIG_PACKAGE_luci-app-nlbwmon=y
+CONFIG_PACKAGE_luci-i18n-nlbwmon-zh-cn=y
+CONFIG_PACKAGE_luci-lib-chartjs=y
+CONFIG_PACKAGE_libubox=y
+CONFIG_PACKAGE_libnl-tiny=y
+CONFIG_PACKAGE_zlib=y
+CONFIG_PACKAGE_kmod-nf-conntrack-netlink=y
+CONFIG_PACKAGE_kmod-nf-conntrack=y
+CONFIG_PACKAGE_kmod-nfnetlink=y
+#MaoFan 运行依赖
+CONFIG_PACKAGE_ucode=y
+CONFIG_PACKAGE_ucode-mod-fs=y
+CONFIG_PACKAGE_ucode-mod-ubus=y
+CONFIG_PACKAGE_ucode-mod-uci=y
+CONFIG_PACKAGE_rpcd=y
 #删除插件
 CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
 CONFIG_PACKAGE_luci-app-wol=n

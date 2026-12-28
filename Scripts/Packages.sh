@@ -54,7 +54,9 @@ UPDATE_PACKAGE "footstrap" "VizzleTF/luci-theme-footstrap" "main"
 UPDATE_PACKAGE "kucat" "sirpdboy/luci-theme-kucat" "master"
 UPDATE_PACKAGE "kucat-config" "sirpdboy/luci-app-kucat-config" "master"
 UPDATE_PACKAGE "shadcn" "eamonxg/luci-theme-shadcn" "main"
-UPDATE_PACKAGE "vantage" "anothaDev/luci-theme-vantage" "main"
+# 移除 luci-theme-vantage / luci-app-vantage，改为 MaoFan 主题
+rm -rf ./package/luci-theme-vantage ./package/luci-theme-maofan ./package/luci-app-maofan ./package/maofan-data ./package/maofan-stun
+find ./feeds/luci/ ./feeds/packages/ -maxdepth 3 -type d \( -iname "*vantage*" -o -iname "*gecoosac*" -o -iname "*homeproxy*" -o -iname "*natmapt*" -o -iname "*samba4*" -o -iname "*wolultra*" -o -iname "*diskmanager*" \) -exec rm -rf {} +
 
 UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
@@ -76,9 +78,13 @@ UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox ookla-s
 UPDATE_PACKAGE "netwizard" "sirpdboy/luci-app-netwizard" "main"
 UPDATE_PACKAGE "timecontrol" "sirpdboy/luci-app-timecontrol" "main"
 
-UPDATE_PACKAGE "natmapt" "muink/openwrt-natmapt" "master"
-UPDATE_PACKAGE "stuntman" "muink/openwrt-stuntman" "master"
-UPDATE_PACKAGE "luci-app-natmapt" "muink/luci-app-natmapt" "master"
+# 已移除 natmapt / luci-app-natmapt / stuntman
+
+# 安装 MaoFan 主题与三件套（luci-theme-maofan、luci-app-maofan、maofan-data、maofan-stun）
+git clone --depth=1 --single-branch --branch main "https://github.com/huladabang/luci-theme-maofan.git" ./package/maofan-src
+cp -rf ./package/maofan-src/packages/* ./package/
+rm -rf ./package/maofan-src
+ls -d ./package/luci-theme-maofan ./package/luci-app-maofan ./package/maofan-data ./package/maofan-stun
 
 UPDATE_PACKAGE "airpi3000m-fancontrol" "LianXia233/luci-app-airpi3000m-fancontrol" "main"
 UPDATE_PACKAGE "chfs" "LianXia233/luci-app-chfs" "main"
